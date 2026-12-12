@@ -333,15 +333,22 @@ a {
   gap: 14px;
   color: var(--fg);
 }
-.wordmark__the {
-  width: 58px;
-  height: auto;
-  color: var(--rose);
+.wordmark__logo {
+  height: 50px;
+  width: auto;
   flex: none;
+  color: var(--fg);
+}
+.site-footer__logo {
+  height: 96px;
+  width: auto;
+  color: var(--fg);
 }
 .wordmark__text {
   display: grid;
-  line-height: 1.2;
+  line-height: 1.5;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-2);
 }
 .wordmark__name {
   font-size: 0.9375rem;
