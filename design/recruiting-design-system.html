@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMPUS 리크루팅 디자인 시스템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*
+  THE해커톤 : CAMPUS · 고려대학교 — 겨울방학 리크루팅 디자인 시스템
+  아카이브 사이트(src/app/globals.css)의 토큰을 그대로 옮겼습니다. 값을 바꿀 때는 사이트와 같이 바꿉니다.
+*/
+:root {
+  color-scheme: dark;
+  /* 바탕 (어두운 화면 기본) */
+  --ink-0: #0d0709;
+  --ink-1: #140b0e;
+  --ink-2: #1b1014;
+  --ink-3: #25161b;
+  /* 선 */
+  --line: #2c1b21;
+  --line-2: #42282f;
+  /* 글자 */
+  --fg: #f3eaec;
+  --fg-2: #c3b1b6;
+  --fg-3: #8b777e;
+  /* 브랜드 */
+  --crimson: #8f1431;
+  --crimson-2: #b11f42;
+  --rose: #e8829a;
+  --rose-dim: rgba(232, 130, 154, 0.14);
+  /* 밝은 화면 */
+  --paper-0: #f8f4f3;
+  --paper-1: #f1ebea;
+  --paper-line: #e2d8d7;
+  --paper-fg: #1c0f13;
+  --paper-fg-2: #4e3d43;
+  --paper-fg-3: #7e6970;
+  --paper-rose: #b22447;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--ink-0);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.006em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; line-height: 1.2; font-weight: 650; }
+a { color: inherit; }
+code, .mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+code { font-size: 0.85em; color: var(--rose); }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+.eyebrow.rose { color: var(--rose); }
+
+/* 상단 */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ink-0) 94%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap; }
+.top nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
+.top nav a { text-decoration: none; color: var(--fg-2); white-space: nowrap; }
+.top nav a:hover { color: var(--rose); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 52px; color: var(--rose); }
+.brand b { font-size: 14px; font-weight: 650; }
+.brand span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--fg-3); text-transform: uppercase; }
+@media (max-width: 720px) { .top nav { width: 100%; margin-left: 0; padding-bottom: 10px; } }
+
+/* 머리 */
+.hero { position: relative; overflow: hidden; padding-block: clamp(64px, 10vw, 128px) clamp(72px, 10vw, 120px); }
+.hero .wrap { position: relative; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(40px, 7vw, 88px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; }
+.hero h1 em { font-style: normal; color: var(--rose); }
+.hero p { max-width: 38em; color: var(--fg-2); font-size: 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--font-mono); font-size: 12px; color: var(--fg-3); letter-spacing: 0.08em; }
+
+/* 지평선 빛: 슬라이드 표지에서 온 장식 */
+.horizon { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.horizon::before { content: ""; position: absolute; left: 50%; top: -220px; width: 520px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(232,130,154,.18), transparent 72%); }
+.horizon::after { content: ""; position: absolute; left: -30%; right: -30%; top: 82%; height: 160%; border-radius: 50%; border-top: 1px solid rgba(232,130,154,.38); background: radial-gradient(ellipse 60% 22% at 50% 0%, rgba(178,31,66,.42), rgba(143,20,49,.12) 55%, transparent 80%); -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 30%, #000 70%, transparent 96%); mask-image: linear-gradient(90deg, transparent 4%, #000 30%, #000 70%, transparent 96%); }
+
+/* 섹션 */
+section.block { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.block-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 46em; }
+.block-head h2 { font-size: clamp(26px, 3vw, 36px); }
+.block-head p { color: var(--fg-2); }
+h3.sub { font-size: 18px; margin: 40px 0 16px; }
+.note { font-size: 13px; color: var(--fg-3); }
+
+/* 원칙 */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.principles > div { padding: 22px 22px 26px 0; display: grid; gap: 8px; align-content: start; }
+.principles > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+.principles .n { font-family: var(--font-mono); color: var(--rose); font-size: 13px; }
+.principles h3 { font-size: 19px; }
+.principles p { color: var(--fg-2); font-size: 14.5px; }
+@media (max-width: 760px) { .principles { grid-template-columns: 1fr; } .principles > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+/* 색 */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+.sw { border: 1px solid var(--line); display: grid; }
+.sw i { display: block; height: 92px; border-bottom: 1px solid var(--line); }
+.sw div { padding: 12px 14px 14px; display: grid; gap: 2px; }
+.sw b { font-size: 14px; }
+.sw code { color: var(--fg-2); font-size: 12px; }
+.sw span { font-size: 12.5px; color: var(--fg-3); line-height: 1.55; }
+.ratio { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.ratio > div { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); font-size: 13.5px; }
+.ratio .chip { flex: none; width: 44px; height: 32px; display: grid; place-items: center; font-weight: 700; font-size: 15px; border: 1px solid var(--line-2); }
+.ratio .v { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--fg-2); }
+.ratio .v.ok::after { content: " AA"; color: var(--rose); }
+.ratio .v.big::after { content: " 큰 글자만"; color: var(--fg-3); }
+
+/* 글꼴 */
+.typescale { border-top: 1px solid var(--line-2); }
+.typescale > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.typescale .k { font-family: var(--font-mono); font-size: 12px; color: var(--fg-3); line-height: 1.6; }
+.typescale .k b { display: block; color: var(--rose); font-weight: 500; }
+@media (max-width: 640px) { .typescale > div { grid-template-columns: 1fr; gap: 6px; } }
+
+/* 로고 */
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.logo-card { border: 1px solid var(--line); min-height: 200px; display: grid; place-items: center; padding: 28px; position: relative; }
+.logo-card .cap { position: absolute; left: 14px; bottom: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); letter-spacing: 0.08em; }
+.logo-card.paper { background: var(--paper-0); }
+.logo-card.paper .cap { color: var(--paper-fg-3); }
+.logo-card.crimson { background: var(--crimson); }
+.logo-card.crimson .cap { color: #f3c9d3; }
+.lockup { display: inline-flex; align-items: center; gap: 16px; }
+.lockup svg { width: 88px; }
+.lockup b { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; display: block; line-height: 1.2; }
+.lockup small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: .7; }
+.clear { outline: 1px dashed var(--rose); outline-offset: 22px; }
+.donts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.dont { border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; justify-items: center; text-align: center; font-size: 13px; color: var(--fg-2); }
+.dont .x { font-family: var(--font-mono); color: var(--crimson-2); font-size: 11px; letter-spacing: 0.1em; }
+.dont svg { width: 70px; }
+@media (max-width: 860px) { .logos { grid-template-columns: 1fr; } .donts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 컴포넌트 */
+.demo { border: 1px solid var(--line); padding: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
+.demo + .demo { margin-top: 14px; }
+.demo .label { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); letter-spacing: 0.1em; text-transform: uppercase; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; font: inherit; font-size: 15px; border: 1px solid var(--line-2); background: transparent; color: var(--fg); cursor: pointer; text-decoration: none; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.btn::after { content: "→"; font-family: var(--font-mono); color: var(--fg-3); }
+.btn:hover { border-color: var(--rose); }
+.btn.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.btn.primary::after { color: #f6c9d3; }
+.btn.primary:hover { background: var(--crimson-2); border-color: var(--crimson-2); }
+.btn.round { width: 48px; height: 48px; padding: 0; border-radius: 50%; justify-content: center; }
+.btn.round::after { content: "↑"; color: inherit; }
+.chip { font-size: 12px; color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 12px; }
+.chip.on { background: var(--fg); color: var(--ink-0); border-color: var(--fg); }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; padding: 4px 10px; background: var(--rose-dim); color: var(--rose); text-transform: uppercase; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--ink-2); padding: 26px; display: grid; gap: 10px; align-content: start; min-height: 200px; }
+.card .num { font-size: 40px; font-weight: 700; color: var(--rose); letter-spacing: -0.03em; line-height: 1; }
+.card h4 { font-size: 19px; letter-spacing: -0.02em; }
+.card p { font-size: 14px; color: var(--fg-2); }
+.card.hot { background: var(--crimson); }
+.card.hot .num { color: #fff; }
+.card.hot p { color: #f3d6dd; }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.stats > div { padding: 16px 18px 0 0; display: grid; }
+.stats > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.stats dd { font-size: clamp(28px, 4vw, 44px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats dt { order: 2; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-3); text-transform: uppercase; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats > div:nth-child(3) { padding-left: 0; border-left: 0; } .stats > div:nth-child(n+3) { margin-top: 14px; } }
+
+.list { border-top: 1px solid var(--line-2); }
+.list li { display: grid; grid-template-columns: 64px 120px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: baseline; }
+.list .c { font-family: var(--font-mono); color: var(--rose); font-size: 13px; }
+.list .d { font-family: var(--font-mono); color: var(--fg-2); font-size: 13px; }
+@media (max-width: 560px) { .list li { grid-template-columns: 48px minmax(0, 1fr); } .list .d { grid-column: 2; } }
+
+.timeline { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.timeline i { height: 8px; background: var(--line-2); }
+.timeline i.h { background: var(--crimson-2); }
+.tl-labels { display: grid; grid-template-columns: 6fr 4fr; gap: 6px; margin-top: 12px; font-size: 14px; color: var(--fg-2); }
+.tl-labels b { display: block; color: var(--fg); font-size: 16px; }
+
+.callout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 18px 22px; background: linear-gradient(90deg, rgba(143,20,49,.32), rgba(143,20,49,.06)); border-left: 2px solid var(--crimson-2); font-size: 15px; }
+
+/* 리크루팅 템플릿: 실제 크기 비율을 유지하며 화면에 맞춰 줄어듭니다 */
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: start; }
+.tpl-grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+figure.tpl { display: grid; gap: 10px; }
+figure.tpl figcaption { font-size: 13px; color: var(--fg-2); }
+figure.tpl figcaption b { color: var(--fg); font-weight: 600; }
+figure.tpl figcaption code { color: var(--fg-3); }
+.art { container-type: inline-size; position: relative; overflow: hidden; border: 1px solid var(--line-2); background: var(--ink-0); color: var(--fg); }
+.art.feed { aspect-ratio: 1080 / 1350; }
+.art.story { aspect-ratio: 1080 / 1920; }
+.art.a4 { aspect-ratio: 210 / 297; }
+.art.slide { aspect-ratio: 16 / 9; }
+.art .in { position: absolute; inset: 0; padding: 7cqw; display: flex; flex-direction: column; }
+.art .glow { position: absolute; left: -35%; right: -35%; top: 66%; height: 120%; border-radius: 50%; border-top: 0.25cqw solid rgba(232,130,154,.45); background: radial-gradient(ellipse 60% 26% at 50% 0%, rgba(178,31,66,.6), rgba(143,20,49,.16) 55%, transparent 80%); }
+.art .beam { position: absolute; left: 50%; top: -30%; width: 80%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(232,130,154,.22), transparent 70%); }
+.art .bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: 0.14em; color: var(--fg-3); text-transform: uppercase; position: relative; }
+.art .bar svg { width: 12cqw; color: var(--rose); }
+.art .kicker { font-family: var(--font-mono); font-size: 2.6cqw; letter-spacing: 0.14em; color: var(--rose); text-transform: uppercase; }
+.art .title { font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
+.art .title em { font-style: normal; color: var(--rose); }
+.art .lead { color: var(--fg-2); line-height: 1.6; }
+.art .ph { border: 0.25cqw dashed var(--rose); color: var(--rose); padding: 0 0.8cqw; font-family: var(--font-mono); letter-spacing: 0.02em; }
+.art .cta { display: inline-flex; align-items: center; gap: 2cqw; background: var(--crimson); color: #fff; font-weight: 600; }
+.art .rule { border-top: 0.2cqw solid var(--line-2); }
+.art .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+.copybox { position: relative; }
+.copybox pre { margin: 0; background: var(--ink-1); border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--fg-2); }
+.copybox button { position: absolute; top: 10px; right: 10px; }
+
+.copy-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.copy-rules > div { border: 1px solid var(--line); padding: 20px; display: grid; gap: 10px; align-content: start; }
+.copy-rules h4 { font-size: 15px; }
+.copy-rules li { font-size: 14px; color: var(--fg-2); padding-left: 16px; position: relative; }
+.copy-rules .yes li::before { content: "○"; position: absolute; left: 0; color: var(--rose); font-size: 11px; top: 3px; }
+.copy-rules .no li::before { content: "×"; position: absolute; left: 0; color: var(--crimson-2); }
+@media (max-width: 760px) { .copy-rules { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-3); text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="the" viewBox="0 0 116 22">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+      <path d="M1 1H33M17 1V21"/><path d="M41 1V21M75 1V21M41 11H75"/><path d="M83 1V21M83 1H115M83 11H112M83 21H115"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <svg viewBox="0 0 116 22" aria-hidden="true"><use href="#the"/></svg>
+      <span style="display:block"><b>해커톤 : CAMPUS</b><span>Recruiting Design System</span></span>
+    </a>
+    <nav aria-label="목차">
+      <a href="#principles">원칙</a>
+      <a href="#color">색</a>
+      <a href="#type">글꼴</a>
+      <a href="#logo">로고</a>
+      <a href="#motif">장식</a>
+      <a href="#components">컴포넌트</a>
+      <a href="#templates">리크루팅 템플릿</a>
+      <a href="#copy">문구</a>
+      <a href="#tokens">토큰</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="horizon"></div>
+    <div class="wrap">
+      <span class="eyebrow rose">THE해커톤 : CAMPUS · 고려대학교 · 겨울방학 리크루팅</span>
+      <h1>고려대,<br><em>만드는</em> 사람들</h1>
+      <p>겨울방학 신입 학회원 모집에 쓰는 포스터, 인스타그램 게시물, 설명회 슬라이드를 같은 모습으로 만들기 위한 기준입니다. 색과 글꼴은 아카이브 사이트와 세션 슬라이드에서 그대로 가져왔습니다.</p>
+      <div class="meta"><span>v1.0 · 2026.12</span><span>기준: 아카이브 사이트 globals.css</span><span>기본: 어두운 화면</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="principles">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Principles</span>
+        <h2>세 가지 원칙</h2>
+        <p>헷갈릴 때는 이 세 가지로 판단합니다.</p>
+      </div>
+      <div class="principles">
+        <div><span class="n">01</span><h3>결과물로 말한다</h3><p>"열정", "성장" 같은 말보다 학회원이 실제로 만든 서비스와 숫자를 먼저 보여줍니다. 세션 3번에 결과물 17개처럼 셀 수 있는 것을 씁니다.</p></div>
+        <div><span class="n">02</span><h3>기관처럼 정돈한다</h3><p>가는 선, 번호(01 · S02-07), 넓은 여백으로 정리합니다. 장식은 지평선 빛 하나만 크게 쓰고 나머지는 조용하게 둡니다.</p></div>
+        <div><span class="n">03</span><h3>크림슨은 한 곳에만</h3><p>한 화면에서 크림슨으로 채우는 곳은 하나, 지원 버튼이나 가장 중요한 카드뿐입니다. 분홍은 번호와 라벨에만 씁니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="color">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Color</span>
+        <h2>색</h2>
+        <p>바탕은 거의 검은 검붉은색, 강조는 크림슨, 번호와 라벨은 분홍입니다. 순수한 검정(#000)과 흰색(#fff) 바탕은 쓰지 않습니다.</p>
+      </div>
+      <h3 class="sub">어두운 화면 (기본)</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#0d0709"></i><div><b>Ink 0</b><code>#0D0709</code><span>기본 바탕</span></div></div>
+        <div class="sw"><i style="background:#140b0e"></i><div><b>Ink 1</b><code>#140B0E</code><span>바닥글, 코드 상자</span></div></div>
+        <div class="sw"><i style="background:#1b1014"></i><div><b>Ink 2</b><code>#1B1014</code><span>카드 바탕</span></div></div>
+        <div class="sw"><i style="background:#2c1b21"></i><div><b>Line</b><code>#2C1B21 / #42282F</code><span>구분선 / 강한 구분선</span></div></div>
+        <div class="sw"><i style="background:#f3eaec"></i><div><b>Text</b><code>#F3EAEC</code><span>제목·본문</span></div></div>
+        <div class="sw"><i style="background:#c3b1b6"></i><div><b>Text 2</b><code>#C3B1B6</code><span>설명 글</span></div></div>
+        <div class="sw"><i style="background:#8b777e"></i><div><b>Text 3</b><code>#8B777E</code><span>라벨, 날짜 (14px 이상)</span></div></div>
+        <div class="sw"><i style="background:#8f1431"></i><div><b>Crimson</b><code>#8F1431 / #B11F42</code><span>지원 버튼, 강조 카드 / 마우스 올림</span></div></div>
+        <div class="sw"><i style="background:#e8829a"></i><div><b>Rose</b><code>#E8829A</code><span>번호, 라벨, 핵심 단어</span></div></div>
+      </div>
+      <h3 class="sub">밝은 화면 (인쇄물, 밝은 배경 게시물)</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#f8f4f3"></i><div><b>Paper</b><code>#F8F4F3</code><span>바탕. 흰 종이 위에서도 이 색을 깝니다</span></div></div>
+        <div class="sw"><i style="background:#1c0f13"></i><div><b>Paper Text</b><code>#1C0F13</code><span>제목·본문</span></div></div>
+        <div class="sw"><i style="background:#4e3d43"></i><div><b>Paper Text 2</b><code>#4E3D43</code><span>설명 글</span></div></div>
+        <div class="sw"><i style="background:#b22447"></i><div><b>Paper Rose</b><code>#B22447</code><span>밝은 바탕의 번호·라벨</span></div></div>
+      </div>
+      <h3 class="sub">글자와 바탕의 대비</h3>
+      <div class="ratio">
+        <div><span class="chip" style="background:#0d0709;color:#f3eaec">가</span>Text / Ink 0<span class="v ok">16.9</span></div>
+        <div><span class="chip" style="background:#0d0709;color:#c3b1b6">가</span>Text 2 / Ink 0<span class="v ok">9.8</span></div>
+        <div><span class="chip" style="background:#0d0709;color:#8b777e">가</span>Text 3 / Ink 0<span class="v ok">4.8</span></div>
+        <div><span class="chip" style="background:#0d0709;color:#e8829a">가</span>Rose / Ink 0<span class="v ok">7.7</span></div>
+        <div><span class="chip" style="background:#8f1431;color:#fff">가</span>White / Crimson<span class="v ok">9.1</span></div>
+        <div><span class="chip" style="background:#8f1431;color:#e8829a">가</span>Rose / Crimson<span class="v big">3.5</span></div>
+        <div><span class="chip" style="background:#f8f4f3;color:#1c0f13">가</span>Paper Text / Paper<span class="v ok">17.1</span></div>
+        <div><span class="chip" style="background:#f8f4f3;color:#7e6970">가</span>Paper Text 3 / Paper<span class="v ok">4.6</span></div>
+        <div><span class="chip" style="background:#f8f4f3;color:#b22447">가</span>Paper Rose / Paper<span class="v ok">5.9</span></div>
+      </div>
+      <p class="note" style="margin-top:12px">숫자는 WCAG 대비율입니다. 4.5 이상이면 본문 글자에 써도 됩니다. 크림슨 위의 분홍(3.5)은 24px 이상 큰 숫자에만 씁니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="type">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Typography</span>
+        <h2>글꼴</h2>
+        <p>한글과 제목은 <b>Pretendard</b>, 번호·라벨·날짜는 <b>IBM Plex Mono</b> 두 가지만 씁니다. 둘 다 무료이고 Canva·Figma·PPT에서 쓸 수 있습니다.</p>
+      </div>
+      <div class="typescale">
+        <div><span class="k"><b>Display</b>Pretendard Bold 700<br>자간 -4.5% · 행간 1.04</span><span style="font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-0.045em;line-height:1.04">고려대, 만드는 사람들</span></div>
+        <div><span class="k"><b>Title</b>Pretendard Bold 700<br>자간 -3.5% · 행간 1.2</span><span style="font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-0.035em;line-height:1.2">겨울방학 신입 학회원 모집</span></div>
+        <div><span class="k"><b>Heading</b>Pretendard SemiBold 600<br>자간 -2.5%</span><span style="font-size:22px;font-weight:620;letter-spacing:-0.025em">2주마다 하나씩, 배포까지 하는 해커톤</span></div>
+        <div><span class="k"><b>Body</b>Pretendard Regular 400<br>행간 1.75</span><span style="font-size:16px;color:var(--fg-2)">학교별로 해커톤을 진행해 실제 문제를 해결하는 앱과 서비스를 직접 기획하고 만듭니다. 멘토의 피드백으로 개선하고, 발표하며 경쟁합니다.</span></div>
+        <div><span class="k"><b>Number</b>Pretendard Light 300<br>자간 -4%</span><span style="font-size:48px;font-weight:300;letter-spacing:-0.04em;line-height:1">17 <span style="font-size:16px;color:var(--fg-3);letter-spacing:0">결과물</span></span></span></div>
+        <div><span class="k"><b>Label</b>IBM Plex Mono 400<br>대문자 · 자간 +12%</span><span class="eyebrow rose" style="font-size:13px">Session 03 · 2026.11.09</span></div>
+      </div>
+      <h3 class="sub">줄바꿈과 숫자</h3>
+      <p class="note">한글은 단어 단위로 끊습니다(CSS <code>word-break: keep-all</code>, 디자인 툴에서는 줄을 직접 나눕니다). 날짜는 <code>2026.12.20</code>, 시간은 <code>18:30</code>, 회차는 <code>3회차</code>, 번호는 <code>01 · 02 · 03</code>처럼 두 자리로 씁니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="logo">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Logo</span>
+        <h2>로고</h2>
+        <p>슬라이드 표지의 선으로 그린 THE를 단순화한 표시입니다. 어두운 바탕에서는 분홍, 밝은 바탕에서는 진한 분홍, 크림슨 바탕에서는 흰색으로 씁니다.</p>
+      </div>
+      <div class="logos">
+        <div class="logo-card"><span class="lockup clear" style="color:var(--fg)"><svg viewBox="0 0 116 22" style="color:var(--rose)"><use href="#the"/></svg><span><b>해커톤 : CAMPUS</b><small>Korea University</small></span></span><span class="cap">기본 · 여백은 THE 높이의 2배</span></div>
+        <div class="logo-card paper"><span class="lockup" style="color:var(--paper-fg)"><svg viewBox="0 0 116 22" style="color:var(--paper-rose)"><use href="#the"/></svg><span><b>해커톤 : CAMPUS</b><small>Korea University</small></span></span><span class="cap">밝은 바탕</span></div>
+        <div class="logo-card crimson"><span class="lockup" style="color:#fff"><svg viewBox="0 0 116 22" style="color:#fff"><use href="#the"/></svg><span><b>해커톤 : CAMPUS</b><small>Korea University</small></span></span><span class="cap">크림슨 바탕</span></div>
+      </div>
+      <div class="donts">
+        <div class="dont"><svg viewBox="0 0 116 22" style="color:var(--rose);transform:scaleX(1.5)"><use href="#the"/></svg><span class="x">DON'T</span>늘리거나 눌러서 비율을 바꾸기</div>
+        <div class="dont"><svg viewBox="0 0 116 22" style="color:#4aa3ff"><use href="#the"/></svg><span class="x">DON'T</span>정해진 세 가지 외의 색</div>
+        <div class="dont"><svg viewBox="0 0 116 22" style="color:var(--rose);filter:drop-shadow(0 0 6px #e8829a)"><use href="#the"/></svg><span class="x">DON'T</span>그림자·빛 번짐 효과</div>
+        <div class="dont" style="background:linear-gradient(135deg,#e8829a,#4aa3ff)"><svg viewBox="0 0 116 22" style="color:#fff"><use href="#the"/></svg><span class="x" style="color:#fff">DON'T</span><span style="color:#fff">복잡한 사진·그라데이션 위</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">고려대학교 교표는 학교 공식 행사가 아닌 학회 리크루팅물에는 넣지 않습니다. 학교 이름은 글자로 "고려대학교"라고 씁니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="motif">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Motifs</span>
+        <h2>장식</h2>
+        <p>장식은 세 가지뿐입니다. 한 장에 지평선 빛은 한 번만 씁니다.</p>
+      </div>
+      <div class="cards">
+        <div class="card" style="position:relative;overflow:hidden;min-height:240px"><div class="horizon" style="inset:0"></div><span class="eyebrow rose" style="position:relative">01 · 지평선 빛</span><p style="position:relative">슬라이드 표지의 행성 지평선. 화면 아래쪽에 큰 호와 크림슨 빛, 위쪽 가운데에 옅은 분홍 빛. 표지·포스터 첫 장에만.</p></div>
+        <div class="card"><span class="eyebrow rose">02 · 번호</span><p>모든 목록에 번호를 붙입니다. 세션은 <code>S03</code>, 결과물은 <code>S03-07</code>, 순서는 <code>01 02 03</code>. 번호는 분홍 Mono.</p><div class="mono" style="font-size:40px;color:var(--rose);letter-spacing:-0.02em">S03-07</div></div>
+        <div class="card"><span class="eyebrow rose">03 · 가는 선</span><p>구역은 상자 대신 1px 선으로 나눕니다. 위 선은 진하게(Line 2), 사이 선은 옅게(Line). 모서리는 직각.</p><div style="border-top:1px solid var(--line-2);margin-top:8px"></div><div style="border-top:1px solid var(--line);margin-top:14px"></div><div style="border-top:1px solid var(--line);margin-top:14px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="components">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Components</span>
+        <h2>컴포넌트</h2>
+        <p>아카이브 사이트에서 이미 쓰고 있는 부품입니다. 리크루팅 페이지나 설명회 슬라이드를 만들 때 이 모양 그대로 씁니다.</p>
+      </div>
+
+      <div class="demo"><span class="label">버튼 · 칩 · 라벨</span>
+        <div class="row"><a class="btn primary" href="#templates">지원하기</a><a class="btn" href="#templates">지난 결과물 보기</a><button class="btn round" type="button" aria-label="맨 위로" onclick="window.scrollTo({top:0})"></button><span class="chip on">전체 17</span><span class="chip">3회차 11</span><span class="chip">2회차 6</span><span class="tag">모집 중</span></div>
+        <p class="note">지원 버튼만 크림슨으로 채웁니다. 나머지 버튼은 선만.</p>
+      </div>
+
+      <div class="demo"><span class="label">번호 카드 — 활동 소개, "이번 학기에 남길 것"</span>
+        <div class="cards">
+          <div class="card"><span class="num">01</span><h4>내가 만든 서비스</h4><p>아이디어를 실제로 쓸 수 있는 제품으로 만들고, 사용자에게 보여줍니다.</p></div>
+          <div class="card"><span class="num">02</span><h4>함께 뛰는 팀</h4><p>고민만 나누는 데서 멈추지 않고, 마감까지 함께 만드는 동료를 만납니다.</p></div>
+          <div class="card hot"><span class="num">03</span><h4>설명할 수 있는 성과</h4><p>무엇을 만들고, 어떤 반응을 얻고, 어떻게 바꿨는지 기록으로 남깁니다.</p></div>
+        </div>
+      </div>
+
+      <div class="demo"><span class="label">숫자 줄 — 실적</span>
+        <dl class="stats"><div><dt>정기 세션</dt><dd>03</dd></div><div><dt>결과물</dt><dd>17</dd></div><div><dt>학회원</dt><dd>17</dd></div><div><dt>연합 학교</dt><dd>04</dd></div></dl>
+        <p class="note">2026년 2학기 아카이브 기준 숫자입니다. 쓸 때마다 사이트에서 최신 숫자를 확인합니다.</p>
+      </div>
+
+      <div class="demo"><span class="label">목록 — 세션 기록, 일정</span>
+        <ol class="list">
+          <li><span class="c">S03</span><span class="d">2026.11.09</span><span>API와 크롤링으로 데이터 불러오기</span></li>
+          <li><span class="c">S02</span><span class="d">2026.11.02</span><span>Supabase로 데이터베이스 연결하기</span></li>
+          <li><span class="c">S00</span><span class="d">2026.10.05</span><span>신입 구성원 오리엔테이션</span></li>
+        </ol>
+      </div>
+
+      <div class="demo"><span class="label">10주 커리큘럼 막대</span>
+        <div class="timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div>
+        <div class="tl-labels"><div><span class="eyebrow">1–6주 · Pre-Heat</span><b>학교별 해커톤 세션</b>2주 해커톤을 세 번 반복합니다.</div><div><span class="eyebrow rose">7–10주 · Heat</span><b>Heat Project</b>학교에서 실제로 쓸 서비스를 배포하고 겨룹니다.</div></div>
+      </div>
+
+      <div class="demo"><span class="label">강조 줄</span>
+        <p class="callout"><span class="eyebrow rose">처음이어도 됩니다</span><span>바이브코딩이나 해커톤이 처음이어도, 전공과 코딩 경험에 상관없이 함께합니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="templates">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Recruiting Templates</span>
+        <h2>리크루팅 템플릿</h2>
+        <p>실제 비율로 그린 견본입니다. 점선으로 둘러싼 <span style="border:1px dashed var(--rose);color:var(--rose);padding:0 6px;font-family:var(--font-mono);font-size:13px">[칸]</span>은 확정되면 채울 자리입니다. 숫자와 활동 내용은 지금까지의 실제 기록입니다.</p>
+      </div>
+
+      <div class="tpl-grid">
+        <figure class="tpl">
+          <div class="art feed">
+            <div class="beam"></div><div class="glow"></div>
+            <div class="in">
+              <div class="bar"><svg viewBox="0 0 116 22"><use href="#the"/></svg><span>Korea University</span></div>
+              <div style="margin-top:14cqw;display:grid;gap:3cqw;position:relative">
+                <span class="kicker">겨울방학 신입 학회원 모집</span>
+                <h3 class="title" style="font-size:12cqw">고려대,<br><em>만드는</em> 사람들</h3>
+                <p class="lead" style="font-size:3.4cqw;max-width:80%">2주마다 하나씩, 직접 만들고 배포까지 하는 해커톤 학회</p>
+              </div>
+              <div style="margin-top:auto;position:relative;display:grid;gap:3cqw">
+                <div class="grid3 rule" style="padding-top:2.4cqw">
+                  <div><div style="font-size:7cqw;font-weight:300;letter-spacing:-0.04em">03</div><div class="mono" style="font-size:2cqw;color:var(--fg-3)">정기 세션</div></div>
+                  <div><div style="font-size:7cqw;font-weight:300;letter-spacing:-0.04em">17</div><div class="mono" style="font-size:2cqw;color:var(--fg-3)">결과물</div></div>
+                  <div><div style="font-size:7cqw;font-weight:300;letter-spacing:-0.04em">17</div><div class="mono" style="font-size:2cqw;color:var(--fg-3)">학회원</div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:2.8cqw">
+                  <span class="ph">[모집 기간]</span><span class="cta" style="padding:1.6cqw 3cqw">프로필 링크에서 지원 →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>인스타그램 피드</b> · <code>1080 × 1350</code> · 첫 장. 큰 제목 + 실적 숫자 + 지원 안내</figcaption>
+        </figure>
+
+        <figure class="tpl">
+          <div class="art feed">
+            <div class="in" style="gap:4cqw">
+              <div class="bar"><span>Recruiting · 02</span><span>활동 방식</span></div>
+              <h3 class="title" style="font-size:7.4cqw;margin-top:4cqw">2주에 하나씩,<br>배포까지 합니다</h3>
+              <div style="display:grid;gap:2cqw;margin-top:auto">
+                <div style="background:var(--ink-2);padding:3.6cqw;display:grid;gap:1cqw"><span style="font-size:6cqw;font-weight:700;color:var(--rose);line-height:1">01</span><b style="font-size:3.6cqw">첫 주 · 주제 공유와 팀 배정</b><span style="font-size:2.8cqw;color:var(--fg-2)">주제를 받고 팀을 랜덤으로 정해 바로 만들기 시작합니다.</span></div>
+                <div style="background:var(--ink-2);padding:3.6cqw;display:grid;gap:1cqw"><span style="font-size:6cqw;font-weight:700;color:var(--rose);line-height:1">02</span><b style="font-size:3.6cqw">주중 · 현업 멘토링</b><span style="font-size:2.8cqw;color:var(--fg-2)">방향과 구현에 대해 현업 멘토에게 피드백을 받습니다.</span></div>
+                <div style="background:var(--crimson);padding:3.6cqw;display:grid;gap:1cqw"><span style="font-size:6cqw;font-weight:700;color:#fff;line-height:1">03</span><b style="font-size:3.6cqw">둘째 주 · 발표와 피드백</b><span style="font-size:2.8cqw;color:#f3d6dd">배포한 링크로 발표하고, 결과물은 아카이브에 남습니다.</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>인스타그램 피드 · 넘김 장</b> · <code>1080 × 1350</code> · 번호 카드 3개, 마지막 카드만 크림슨</figcaption>
+        </figure>
+
+        <figure class="tpl">
+          <div class="art story">
+            <div class="beam"></div><div class="glow" style="top:58%"></div>
+            <div class="in" style="padding:8cqw 8cqw 14cqw">
+              <div class="bar"><svg viewBox="0 0 116 22"><use href="#the"/></svg><span>Winter 2027</span></div>
+              <div style="margin-top:28cqw;display:grid;gap:4cqw;position:relative">
+                <span class="kicker" style="font-size:3.4cqw">신입 학회원 모집</span>
+                <h3 class="title" style="font-size:15cqw">고려대,<br><em>만드는</em><br>사람들</h3>
+                <p class="lead" style="font-size:4.4cqw">코딩 경험·전공 무관</p>
+              </div>
+              <div style="margin-top:auto;display:grid;gap:3cqw;position:relative;justify-items:start">
+                <span class="ph" style="font-size:3.6cqw">[모집 기간]</span>
+                <span class="cta" style="font-size:4.4cqw;padding:3cqw 5cqw">지원하기 ↗</span>
+                <span class="mono" style="font-size:2.6cqw;color:var(--fg-3)">링크 스티커는 이 버튼 위에</span>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>인스타그램 스토리</b> · <code>1080 × 1920</code> · 아래 14% 안쪽에는 글자를 두지 않습니다(답장 입력칸)</figcaption>
+        </figure>
+      </div>
+
+      <div class="tpl-grid wide" style="margin-top:28px">
+        <figure class="tpl">
+          <div class="art a4">
+            <div class="beam" style="width:90%"></div>
+            <div class="in" style="padding:8cqw">
+              <div class="bar" style="font-size:1.8cqw"><svg viewBox="0 0 116 22"><use href="#the"/></svg><span>THE해커톤 : CAMPUS · 고려대학교</span></div>
+              <div style="margin-top:9cqw;display:grid;gap:2.4cqw;position:relative">
+                <span class="kicker" style="font-size:2.2cqw">2027 겨울방학 · 신입 학회원 모집</span>
+                <h3 class="title" style="font-size:10cqw">고려대,<br><em>만드는</em> 사람들</h3>
+                <p class="lead" style="font-size:2.6cqw;max-width:76%">학교별 연합 해커톤을 진행해, 문제를 해결하는 앱과 서비스를 직접 만들고 멘토의 피드백으로 개선하며 발표합니다.</p>
+              </div>
+              <div style="margin-top:6cqw;display:grid;gap:0">
+                <div class="rule" style="display:grid;grid-template-columns:10cqw 1fr;gap:3cqw;padding-block:2.4cqw;font-size:2.4cqw"><span class="mono" style="color:var(--rose)">01</span><span><b>Pre-Heat · 1–6주</b><br><span style="color:var(--fg-2)">2주 해커톤 3번. 주제 공유 → 빌딩 → 멘토링 → 발표</span></span></div>
+                <div class="rule" style="display:grid;grid-template-columns:10cqw 1fr;gap:3cqw;padding-block:2.4cqw;font-size:2.4cqw"><span class="mono" style="color:var(--rose)">02</span><span><b>Heat Project · 7–10주</b><br><span style="color:var(--fg-2)">학교에서 실제로 쓸 서비스를 배포하고 사용 수로 겨룹니다</span></span></div>
+                <div class="rule" style="display:grid;grid-template-columns:10cqw 1fr;gap:3cqw;padding-block:2.4cqw;font-size:2.4cqw"><span class="mono" style="color:var(--rose)">03</span><span><b>함께하는 사람들</b><br><span style="color:var(--fg-2)">서울대 · 연세대 · 고려대 · KAIST 학회원, 현업 멘토</span></span></div>
+                <div class="rule"></div>
+              </div>
+              <div style="margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:4cqw;align-items:end">
+                <div style="display:grid;gap:1.4cqw;font-size:2.2cqw"><span class="mono" style="color:var(--fg-3);font-size:1.7cqw;letter-spacing:.12em">모집 기간 · 지원</span><span class="ph">[모집 기간]</span><span class="ph">[지원 폼 링크 또는 QR]</span></div>
+                <div style="width:20cqw;aspect-ratio:1;border:0.25cqw dashed var(--rose);display:grid;place-items:center;font-family:var(--font-mono);font-size:1.8cqw;color:var(--rose)">QR</div>
+              </div>
+              <div class="mono" style="font-size:1.6cqw;color:var(--fg-3);margin-top:3cqw;letter-spacing:.1em">고려대에서 만들고, 캠퍼스 밖에서 증명합니다.</div>
+            </div>
+          </div>
+          <figcaption><b>A4 포스터</b> · <code>210 × 297mm</code> · 인쇄할 때는 재단 여백 3mm를 바깥에 더합니다. 게시판용</figcaption>
+        </figure>
+
+        <figure class="tpl">
+          <div class="art slide">
+            <div class="beam" style="width:55%;top:-60%"></div><div class="glow" style="top:72%;left:-10%;right:-10%"></div>
+            <div class="in" style="padding:5cqw 6cqw;align-items:center;text-align:center;justify-content:center;gap:1.6cqw">
+              <span class="mono" style="font-size:1.4cqw;letter-spacing:.14em;color:var(--fg-2);position:absolute;top:4cqw">THE해커톤 : CAMPUS</span>
+              <svg viewBox="0 0 116 22" style="width:30cqw;color:var(--rose);position:relative"><use href="#the"/></svg>
+              <h3 class="title" style="font-size:5cqw;margin-top:2cqw;position:relative">겨울방학 신입 학회원 설명회</h3>
+              <p class="lead" style="font-size:1.8cqw;position:relative">고려대에서 시작해, 세상에 내놓을 것을 만듭니다</p>
+              <span class="ph" style="font-size:1.4cqw;position:relative;margin-top:1cqw">[날짜 · 시간 · 장소]</span>
+            </div>
+          </div>
+          <figcaption><b>설명회·OT 슬라이드 표지</b> · <code>16 : 9</code> · 세션 슬라이드 표지와 같은 구성. 본문 장은 번호 카드와 목록을 씁니다</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="copy">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Voice</span>
+        <h2>문구</h2>
+        <p>짧고 구체적으로 씁니다. 학교 이름은 언제나 "고려대" 또는 "고려대학교"로 씁니다.</p>
+      </div>
+      <div class="copy-rules">
+        <div class="yes"><h4>이렇게</h4><ul>
+          <li>고려대, 만드는 사람들</li>
+          <li>고려대에서 만들고, 캠퍼스 밖에서 증명합니다</li>
+          <li>2주마다 하나씩, 배포까지 합니다</li>
+          <li>세션 3번, 결과물 17개 (셀 수 있는 숫자)</li>
+          <li>코딩 경험·전공 무관</li>
+        </ul></div>
+        <div class="no"><h4>이렇게 쓰지 않기</h4><ul>
+          <li>"고대"처럼 줄여 쓰기</li>
+          <li>이모지(🔥✨)를 디자인 안에 넣기. 게시글 본문에는 써도 됩니다</li>
+          <li>"최고의", "역대급" 같은 근거 없는 수식어</li>
+          <li>학회원 학번·전화번호 등 개인정보. 문의는 인스타그램 DM과 지원 폼으로 받습니다</li>
+          <li>확정되지 않은 일정이나 숫자. 정해지기 전에는 [칸]으로 둡니다</li>
+        </ul></div>
+      </div>
+      <h3 class="sub">기본 문장</h3>
+      <ol class="list">
+        <li><span class="c">제목</span><span class="d">Display</span><span>고려대, 만드는 사람들</span></li>
+        <li><span class="c">부제</span><span class="d">Body</span><span>고려대에서 시작해, 세상에 내놓을 것을 만듭니다</span></li>
+        <li><span class="c">한 줄</span><span class="d">Body</span><span>학교별로 해커톤을 진행해 실제 문제를 해결하는 앱과 서비스를 직접 만들고, 멘토의 피드백으로 개선하며 발표합니다.</span></li>
+        <li><span class="c">마무리</span><span class="d">Label</span><span>고려대에서 만들고, 캠퍼스 밖에서 증명합니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="tokens">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow">Tokens</span>
+        <h2>토큰</h2>
+        <p>리크루팅 페이지를 코드로 만들 때 이 블록을 그대로 붙여 씁니다. Figma·Canva에서는 위의 색 견본 값을 스타일로 등록합니다.</p>
+      </div>
+      <div class="copybox">
+        <pre id="tokens-code">:root {
+  /* 바탕 */
+  --ink-0: #0d0709;  --ink-1: #140b0e;  --ink-2: #1b1014;  --ink-3: #25161b;
+  /* 선 */
+  --line: #2c1b21;   --line-2: #42282f;
+  /* 글자 */
+  --fg: #f3eaec;     --fg-2: #c3b1b6;   --fg-3: #8b777e;
+  /* 브랜드 */
+  --crimson: #8f1431;  --crimson-2: #b11f42;
+  --rose: #e8829a;     --rose-dim: rgba(232, 130, 154, 0.14);
+
+  --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+/* 밝은 화면 */
+:root[data-theme="light"] {
+  --ink-0: #f8f4f3;  --ink-1: #f1ebea;  --ink-2: #e9e1e0;  --ink-3: #ded4d3;
+  --line: #e2d8d7;   --line-2: #cbbbbb;
+  --fg: #1c0f13;     --fg-2: #4e3d43;   --fg-3: #7e6970;
+  --crimson-2: #a71a3c;  --rose: #b22447;  --rose-dim: rgba(178, 36, 71, 0.12);
+}</pre>
+        <button class="btn" type="button" id="copy-btn">복사</button>
+      </div>
+      <p class="note" style="margin-top:14px">원본: 아카이브 저장소 <code>src/app/globals.css</code>. 이 문서도 같은 저장소 <code>design/recruiting-design-system.html</code>에 있습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">THE해커톤 : CAMPUS · 고려대학교 · Recruiting Design System v1.0</div></footer>
+
+<script>
+  document.getElementById('copy-btn').addEventListener('click', async (e) => {
+    const text = document.getElementById('tokens-code').innerText;
+    try { await navigator.clipboard.writeText(text); e.target.textContent = '복사됨'; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('tokens-code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = '선택됨 · Ctrl+C'; }
+    setTimeout(() => (e.target.textContent = '복사'), 1600);
+  });
+</script>
+</body>
+</html>
