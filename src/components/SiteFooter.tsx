@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getSessions } from "@/lib/archive";
 import { site } from "@/content/site";
-import { TheMark } from "./Wordmark";
+import { CampusLogo } from "./Wordmark";
 
 export function SiteFooter() {
   const sessions = getSessions();
@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="site-footer__top">
           <div>
-            <TheMark className="wordmark__the" />
+            <CampusLogo className="site-footer__logo" />
             <p className="site-footer__statement">고려대에서 만들고, 캠퍼스 밖에서 증명합니다.</p>
           </div>
           <div className="site-footer__cols">

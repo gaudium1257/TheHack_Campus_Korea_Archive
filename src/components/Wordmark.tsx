@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { scrollToPageTop } from "@/lib/scroll";
+import { LOGO_CAMPUS, LOGO_HACK, LOGO_THE, LOGO_VIEWBOX } from "./logoPaths";
 
-/** 슬라이드의 선으로 그린 THE 로고를 단순화한 표시 */
-export function TheMark({ className }: { className?: string }) {
+/**
+ * THE해커톤 CAMPUS 로고 (THE · 해커톤 · CAMPUS 세 줄).
+ * THE와 CAMPUS는 분홍(--rose), 해커톤은 글자색(currentColor)이라 밝은 화면에서도 보입니다.
+ */
+export function CampusLogo({ className, title = "THE해커톤 CAMPUS" }: { className?: string; title?: string }) {
   return (
-    <svg className={className} viewBox="0 0 116 22" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="2" strokeLinecap="square">
-        <path d="M1 1H33M17 1V21" />
-        <path d="M41 1V21M75 1V21M41 11H75" />
-        <path d="M83 1V21M83 1H115M83 11H112M83 21H115" />
-      </g>
+    <svg className={className} viewBox={LOGO_VIEWBOX} role="img" aria-label={title}>
+      <path fill="var(--rose)" fillRule="evenodd" d={LOGO_THE} />
+      <path fill="currentColor" fillRule="evenodd" d={LOGO_HACK} />
+      <path fill="var(--rose)" fillRule="evenodd" d={LOGO_CAMPUS} />
     </svg>
   );
 }
@@ -31,10 +33,10 @@ export function Wordmark() {
         scrollToPageTop();
       }}
     >
-      <TheMark className="wordmark__the" />
+      <CampusLogo className="wordmark__logo" />
       <span className="wordmark__text">
-        <span className="wordmark__name">해커톤 : CAMPUS</span>
-        <span className="wordmark__sub">Korea University Archive</span>
+        <span className="wordmark__sub">Korea University</span>
+        <span className="wordmark__sub">Archive</span>
       </span>
     </Link>
   );
