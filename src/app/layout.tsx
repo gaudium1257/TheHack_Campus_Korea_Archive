@@ -52,6 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: smoothScrollInitScript }} />
+        {/* 방문자 기록 */}
+        <script async src="https://gaudium-hub-collector.twehokim.workers.dev/t.js" data-site="thehack-archive" />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body>
         <a className="skip-link" href="#main">
